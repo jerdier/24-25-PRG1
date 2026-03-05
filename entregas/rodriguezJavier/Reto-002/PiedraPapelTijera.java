@@ -6,7 +6,7 @@ public class PiedraPapelTijera {
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
 
-        String[] opciones = { "piedra", "papel", "tijera" };
+        String[] elementosDisponibles = { "piedra", "papel", "tijera" };
 
         System.out.println("¡Bienvenido al juego de Piedra, Papel o Tijera!");
         System.out.println("Elige una opción: piedra, papel o tijera.");
@@ -19,7 +19,7 @@ public class PiedraPapelTijera {
         }
 
         int jugadaComputadoraIndex = random.nextInt(3);
-        String jugadaComputadora = opciones[jugadaComputadoraIndex];
+        String jugadaComputadora = elementosDisponibles[jugadaComputadoraIndex];
 
         System.out.println("La computadora eligió: " + jugadaComputadora);
 
