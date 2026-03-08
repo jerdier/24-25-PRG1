@@ -1,25 +1,29 @@
 import java.util.Random;
 import java.util.Scanner;
+import java.util.Arrays;
+import java.util.List;
 
 public class PiedraPapelTijera {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         Random random = new Random();
 
-        String[] elementosDisponibles = { "piedra", "papel", "tijera" };
+        List<String> elementosDisponibles = Arrays.asList("piedra", "papel", "tijera");
+        
+        String textoOpciones = String.join(", ", elementosDisponibles);
 
         System.out.println("¡Bienvenido al juego de Piedra, Papel o Tijera!");
-        System.out.println("Elige una opción: piedra, papel o tijera.");
+        System.out.println("Elige una opción: " + textoOpciones + ".");
 
         String jugadaUsuario = scanner.nextLine().toLowerCase();
 
-        while (!jugadaUsuario.equals("piedra") && !jugadaUsuario.equals("papel") && !jugadaUsuario.equals("tijera")) {
-            System.out.println("Opción no válida. Por favor elige: piedra, papel o tijera.");
+        while (!elementosDisponibles.contains(jugadaUsuario)) {
+            System.out.println("Opción no válida. Por favor elige: " + textoOpciones + ".");
             jugadaUsuario = scanner.nextLine().toLowerCase();
         }
 
-        int jugadaComputadoraIndex = random.nextInt(3);
-        String jugadaComputadora = elementosDisponibles[jugadaComputadoraIndex];
+        int jugadaComputadoraIndex = random.nextInt(elementosDisponibles.size());
+        String jugadaComputadora = elementosDisponibles.get(jugadaComputadoraIndex);
 
         System.out.println("La computadora eligió: " + jugadaComputadora);
 
